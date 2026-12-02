@@ -1,5 +1,5 @@
 // SEPRO Inventario — service worker (permite instalar la app y abrirla sin conexión)
-const CACHE = 'sepro-inv-v4';
+const CACHE = 'sepro-inv-v5';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'membrete.jpg'];
 
 self.addEventListener('install', e => {
