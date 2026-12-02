@@ -1,0 +1,17 @@
+{
+  "name": "SEPRO Inventario",
+  "short_name": "Inventario",
+  "description": "Control de inventario de equipo por servicio, con responsivas firmadas",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#011a4f",
+  "theme_color": "#011a4f",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
