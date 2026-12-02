@@ -564,7 +564,8 @@ async function start(session){
 }
 $("lfrm").onsubmit=async e=>{e.preventDefault();if(!sb)return;
  busy(true);const {data,error}=await sb.auth.signInWithPassword({email:$("lmail").value.trim(),password:$("lpass").value});busy(false);
- if(error){$("lmsg").textContent="Correo o contraseña incorrectos";return}
+ if(error){const m=(error.message||"").toLowerCase();console.error(error);
+  $("lmsg").textContent=m.includes("invalid login")?"Correo o contraseña incorrectos (el usuario no existe en este proyecto o la contraseña no coincide)":m.includes("not confirmed")?"El correo no está confirmado. En Supabase → Authentication → Users, confírmalo o créalo con «Auto Confirm User».":m.includes("api key")||m.includes("apikey")?"La anon key no corresponde a la URL del proyecto. Revisa SUPABASE_URL y SUPABASE_KEY.":m.includes("fetch")?"No hay conexión con Supabase. Revisa la URL del proyecto.":"Error: "+error.message;return}
  $("lmsg").textContent="";start(data.session);
 };
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&user&&Date.now()-lastLoad>120000&&!$("sheet").classList.contains("on")&&curView()!=="form")load().then(()=>render(curView())).catch(()=>{})});
